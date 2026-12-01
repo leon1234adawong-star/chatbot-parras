@@ -1,0 +1,234 @@
+[
+  {
+    "id": "las-pudencianas",
+    "nombre": "Las Pudencianas",
+    "categoria": "Viñedos, Enoturismo y Complejos Vitivinícolas",
+    "incluye": ["Restaurante Clandestino", "Vino Creación"],
+    "estilo_servicio": "Concepto integral de enoturismo boutique que combina hospedaje privado en modalidades Casas y Detierra (con alberca y fogata privada), experiencias sensoriales en torno al vino y alta gastronomía campestre.",
+    "menu_y_tiempos": "A través de Restaurante Clandestino ofrece comidas y cenas de cocina contemporánea a las brasas y de autor: entradas para compartir, cortes de carne, pescados, pastas artesanales y postres maridados con etiquetas de la casa.",
+    "precios_referencia": [
+      "Experiencia Vino Creación (taller guiado de 2 horas para mezcla propia y etiqueta personalizada): $1,650 MXN por persona"
+    ],
+    "servicios_evento": {
+      "bodas": "Sí (íntimas/privadas): espacios al aire libre y áreas rodeadas de viñedos para enlaces íntimos y recepciones exclusivas.",
+      "anuncio_pedida": "Sí (Vino Creación / cena): ideal combinar el taller Vino Creación con cena romántica y estancia en pareja.",
+      "aniversarios": "Sí: cenas privadas y maridajes, veladas gastronómicas cerradas con menú degustación y estancia en pareja.",
+      "hospedaje_tours": "Sí (Hospedaje + Cata): hospedaje privado (Casas y Detierra) y experiencias enoturísticas/catas."
+    },
+    "contacto": {
+      "telefono": "844 665 5088",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "rg-mx-los-tajos",
+    "nombre": "RG|MX — Salón Los Tajos",
+    "categoria": "Viñedos, Enoturismo y Complejos Vitivinícolas",
+    "incluye": ["Salón Los Tajos", "Experiencias en Viñedo (Rivero González)"],
+    "estilo_servicio": "Proyecto vitivinícola consolidado con enfoque en cultura del vino, hospitalidad campestre entre nogales y viñedos, e infraestructura profesional para eventos sociales de mediana y gran escala.",
+    "menu_y_tiempos": "En recorridos diurnos ofrece degustaciones y catas guiadas con bocadillos o maridajes; para eventos cuenta con cocina industrial equipada para banquetes de comida o cena de gala.",
+    "precios_referencia": [
+      "Degustaciones y catas guiadas durante recorridos diurnos: $350 a $850 MXN por persona"
+    ],
+    "servicios_evento": {
+      "bodas": "Sí (Salón y Pérgola): área techada rodeada de viñedos y nogales, pérgola exterior para ceremonias civiles o religiosas, habitación privada para novias y paquetes integrales.",
+      "anuncio_pedida": "Sí (Viñedo / Pérgola): uso de pérgola, recorridos privados por viñedo y sesiones fotográficas.",
+      "aniversarios": "Sí: cócteles, recepciones sociales o celebraciones en espacios adaptables.",
+      "hospedaje_tours": "Sí (Recorridos): recorridos y catas guiadas en viñedo (sin servicio de hospedaje reportado en la ficha)."
+    },
+    "contacto": {
+      "telefono": "Parras: 842 100 5042 | Monterrey: 81 1215 4433",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "vinicola-parvada",
+    "nombre": "Vinícola Parvada",
+    "categoria": "Viñedos, Enoturismo y Complejos Vitivinícolas",
+    "incluye": ["Restaurante Nido Kitchen", "Tours y Catas", "Explanada", "Hacienda Parvada"],
+    "estilo_servicio": "Complejo enoturístico moderno de gran proyección que integra vinícola, hotel boutique/villas, gastronomía de autor y amplias explanadas con vistas panorámicas a viñedos y montañas.",
+    "menu_y_tiempos": "Nido Kitchen ofrece desayunos tardíos y brunch de fin de semana, comidas de cocina internacional contemporánea y cenas maridadas con vinos de Parvada; también ofrece canastas de picnic gourmet en el viñedo.",
+    "precios_referencia": [
+      "Catas durante tours: $1,000 a $1,500 MXN por persona"
+    ],
+    "servicios_evento": {
+      "bodas": "Sí (Gran y mediana escala): locaciones como Explanada y Hacienda Parvada para ceremonia civil y recepción, cóctel rompehielos, tornaboda, beauty room, suite nupcial y tarifas preferenciales de hospedaje.",
+      "anuncio_pedida": "Sí (Picnic / Cata / Cena): picnics privados entre viñedos, catas exclusivas, sesiones fotográficas y cenas románticas en Nido Kitchen.",
+      "aniversarios": "Sí: cenas maridadas, catas privadas guiadas por sommelier y experiencias en pareja.",
+      "hospedaje_tours": "Sí (Tours y Catas): recorridos, catas y opciones de hospedaje boutique/villas."
+    },
+    "contacto": {
+      "telefono": "871 187 0067 | Nido Kitchen: 842 100 8216",
+      "whatsapp": "871 727 2140",
+      "instagram": null
+    }
+  },
+  {
+    "id": "hotel-posada-las-nubes",
+    "nombre": "Hotel Posada Las Nubes",
+    "categoria": "Hoteles Boutique y Hospedaje con Áreas para Eventos",
+    "incluye": ["Cabañas", "Jardines", "Alberca", "Área de fogata (fire pit)"],
+    "estilo_servicio": "Hospedaje rústico-confortable en cabañas equipadas (varias con terraza privada y asador), orientado al descanso familiar o en pareja y a la renta integral de áreas verdes para reuniones privadas.",
+    "menu_y_tiempos": "Enfocado en alojamiento y amenidades al aire libre (terrazas con asador para preparación propia y zona de fogata); admite banquetes o catering externo para celebraciones en jardines.",
+    "precios_referencia": [
+      "Renta de jardines/áreas verdes para eventos: $6,500 MXN adicionales al hospedaje"
+    ],
+    "servicios_evento": {
+      "bodas": "Sí (Jardín / Privado): bodas íntimas al aire libre en jardines, alberca y áreas verdes, con opción de reservar cabañas para invitados.",
+      "anuncio_pedida": "Sí (Fogata / Jardín): celebraciones discretas en jardines o veladas junto al fogatero.",
+      "aniversarios": "Sí: escapadas en cabaña, cenas/veladas junto a la fogata o reuniones privadas.",
+      "hospedaje_tours": "Sí (Cabañas): alojamiento en cabañas equipadas (no se detallan tours guiados propios en la ficha)."
+    },
+    "contacto": {
+      "telefono": "871 120 8500",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "hotel-el-ruezno",
+    "nombre": "Hotel El Ruezno",
+    "categoria": "Hoteles Boutique y Hospedaje con Áreas para Eventos",
+    "incluye": ["Habitaciones climatizadas", "Capilla propia", "Jardines con emparrados", "Salones techados"],
+    "estilo_servicio": "Propiedad tradicional con amplios jardines arbolados, emparrados y habitaciones climatizadas, diseñada como recinto versátil para descanso y celebración de ceremonias religiosas y sociales en un mismo lugar.",
+    "menu_y_tiempos": "Opera bajo esquema de hospedaje y atención a eventos sociales, facilitando salones y áreas ajardinadas para montaje de banquetes de comida o cena según el formato de la celebración.",
+    "precios_referencia": [],
+    "servicios_evento": {
+      "bodas": "Sí (Capilla y Jardines): bodas completas (ceremonia religiosa en capilla propia, jardines con emparrados y salones techados).",
+      "anuncio_pedida": "Sí (Sesión / Jardín): escenarios naturales y arquitectónicos en la propiedad para sesiones de pareja, pedidas y pre-bodas.",
+      "aniversarios": "Sí: eventos privados y reuniones sociales con opción de hospedaje en el sitio.",
+      "hospedaje_tours": "Sí (Hospedaje): habitaciones climatizadas y estancia en la propiedad."
+    },
+    "contacto": {
+      "telefono": "871 383 1877",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "la-casona-del-banco",
+    "nombre": "La Casona del Banco",
+    "categoria": "Hoteles Boutique y Hospedaje con Áreas para Eventos",
+    "incluye": ["Suites/habitaciones boutique", "Patios históricos", "Jardines", "Alberca", "Servicio gastronómico y bar"],
+    "estilo_servicio": "Hotel boutique de lujo en un inmueble histórico restaurado, enfocado en exclusividad, descanso y atención personalizada.",
+    "menu_y_tiempos": "Servicio gastronómico y bar para huéspedes: desayunos boutique, comidas ligeras junto a la alberca o jardines y cenas íntimas enfocadas en parejas.",
+    "precios_referencia": [
+      "Hospedaje: $4,000 a $5,300 MXN por noche"
+    ],
+    "servicios_evento": {
+      "bodas": "Sí (Boutique): recepciones boutique y reuniones privadas de formato reducido con alta privacidad.",
+      "anuncio_pedida": "Sí (Paquete romántico): ambientación íntima en patios históricos o jardines para propuestas de matrimonio.",
+      "aniversarios": "Sí: escapadas románticas y paquetes para parejas con noches especiales, cenas privadas y amenidades.",
+      "hospedaje_tours": "Sí (Boutique): hospedaje hotel boutique."
+    },
+    "contacto": {
+      "telefono": "81 2662 5258",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "hotel-reserva-maria-aurora",
+    "nombre": "Hotel Reserva María Aurora",
+    "categoria": "Hoteles Boutique y Hospedaje con Áreas para Eventos",
+    "incluye": ["Suites de diseño", "Cava", "Balcón / Jardín / Espacios privados"],
+    "estilo_servicio": "Hotel boutique en el centro histórico de Parras con suites de diseño, cava y enfoque especializado en hospitalidad romántica, cultura del vino y atención personalizada al detalle.",
+    "menu_y_tiempos": "Experiencias culinarias privadas y catas en cava; cenas románticas montadas a la medida (en balcón, jardín o espacios privados) y degustaciones maridadas.",
+    "precios_referencia": [],
+    "servicios_evento": {
+      "bodas": "Sí (Boutique / Cultural): espacios íntimos para celebraciones sociales pequeñas y encuentros culturales.",
+      "anuncio_pedida": "Sí (Decoración / Cena): diseño de cenas románticas, decoraciones temáticas personalizadas y experiencias exclusivas para dos.",
+      "aniversarios": "Sí: sorpresas de aniversario, cenas a la medida y catas privadas en cava.",
+      "hospedaje_tours": "Sí (Suites): hospedaje en suites de diseño y catas privadas en cava."
+    },
+    "contacto": {
+      "telefono": "81 1026 6202",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "hotel-el-farol",
+    "nombre": "Hotel El Farol",
+    "categoria": "Hoteles Boutique y Hospedaje con Áreas para Eventos",
+    "incluye": ["Habitaciones coloniales", "Restaurante-bar La Noria", "Patios tradicionales", "Alberca", "Área de fogata (fire pit)", "Salón de usos múltiples"],
+    "estilo_servicio": "Hotel de arquitectura colonial en la zona centro con ambiente acogedor, patios tradicionales, alberca y áreas de convivencia nocturna.",
+    "menu_y_tiempos": "Restaurante-bar La Noria con desayunos, comidas de cocina tradicional mexicana y cenas; tablas de charcutería y vino en el área de fogata por las noches.",
+    "precios_referencia": [
+      "Habitaciones: desde $1,800 MXN por noche"
+    ],
+    "servicios_evento": {
+      "bodas": "Sí (Eventos pequeños): celebraciones privadas y reuniones pequeñas en áreas verdes o salón de usos múltiples.",
+      "anuncio_pedida": "Sí (Fogata / Cena): montajes discretos en patios coloniales o área de fogata.",
+      "aniversarios": "Sí: paquetes de hospedaje con cenas para parejas o veladas con vino y charcutería junto al fogatero.",
+      "hospedaje_tours": "Sí (Colonial): hospedaje de estilo colonial en zona centro."
+    },
+    "contacto": {
+      "telefono": "842 115 9648",
+      "whatsapp": null,
+      "instagram": null
+    }
+  },
+  {
+    "id": "casa-cenizo",
+    "nombre": "Casa Cenizo",
+    "categoria": "Restaurantes y Propuestas Gastronómicas",
+    "incluye": ["Comedor / barra de vinos y coctelería"],
+    "estilo_servicio": "Restaurante de atmósfera contemporánea en el centro de Parras, enfocado en gastronomía regional creativa, servicio de mesa cuidado, vinos locales y coctelería.",
+    "menu_y_tiempos": "Comidas y cenas a la carta con ingredientes regionales, coctelería de autor y etiquetas vitivinícolas de Coahuila.",
+    "precios_referencia": [],
+    "servicios_evento": {
+      "bodas": "No (Solo cena/recepción): no enfocado en bodas formales; admite celebraciones íntimas o grupos pequeños.",
+      "anuncio_pedida": "Sí (Cena especial): reservaciones especiales con atención preferencial para pedidas discretas durante la cena.",
+      "aniversarios": "Sí: veladas gastronómicas para parejas o grupos pequeños en ambiente acogedor.",
+      "hospedaje_tours": "No (Restaurante sin hospedaje ni tours)."
+    },
+    "contacto": {
+      "telefono": "871 117 6592",
+      "whatsapp": null,
+      "instagram": "@casa_cenizo"
+    }
+  },
+  {
+    "id": "angelottis",
+    "nombre": "Angelotti’s",
+    "categoria": "Restaurantes y Propuestas Gastronómicas",
+    "incluye": ["Salón / mesas para parejas y grupos pequeños"],
+    "estilo_servicio": "Restaurante casual-familiar con inspiración ítalo-argentina, ideal para comidas relajadas o cenas cálidas acompañadas de una copa de vino.",
+    "menu_y_tiempos": "Comidas y cenas: pizzas artesanales, pastas variadas, cortes al estilo argentino, papas al horno, entradas para compartir y selección de vinos.",
+    "precios_referencia": [],
+    "servicios_evento": {
+      "bodas": "No (Celebración pequeña): no enfocado en bodas; atiende celebraciones familiares o sociales pequeñas.",
+      "anuncio_pedida": "Sí (Cena en pareja): cenas románticas en pareja en un entorno tranquilo.",
+      "aniversarios": "Sí: menús especiales para dos personas y celebraciones íntimas.",
+      "hospedaje_tours": "No (Restaurante sin hospedaje ni tours)."
+    },
+    "contacto": {
+      "telefono": "842 422 0958",
+      "whatsapp": null,
+      "instagram": "@angelottisparras"
+    }
+  },
+  {
+    "id": "madero-87",
+    "nombre": "Madero 87",
+    "categoria": "Restaurantes y Propuestas Gastronómicas",
+    "incluye": ["Restaurante y bar sobre calle principal del centro", "Áreas reservables"],
+    "estilo_servicio": "Restaurante y bar sobre la calle principal del centro de Parras, con ambiente dinámico y versátil para comidas familiares, cenas sociales y de pareja.",
+    "menu_y_tiempos": "Menú amplio para comidas y cenas: cortes de carne, platillos del mar, pastas, pizzas, tacos gourmet, postres, vinos de la región y coctelería.",
+    "precios_referencia": [],
+    "servicios_evento": {
+      "bodas": "No (Reservación privada): no enfocado en bodas; permite apartar áreas para celebraciones privadas o previas a eventos mayores.",
+      "anuncio_pedida": "Sí (Menú pareja): anuncios de compromiso informales y cenas en pareja.",
+      "aniversarios": "Sí: cenas de aniversario, noches en pareja y promociones recurrentes en días seleccionados.",
+      "hospedaje_tours": "No (Restaurante y bar sin hospedaje ni tours)."
+    },
+    "contacto": {
+      "telefono": "871 349 4109",
+      "whatsapp": null,
+      "instagram": "@madero87parras"
+    }
+  }
+]
