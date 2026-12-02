@@ -12,6 +12,8 @@ app = FastAPI(
 
 # Memoria reciente en RAM por usuario (últimos 6 intercambios)
 historial_usuarios: dict[str, deque[str]] = defaultdict(lambda: deque(maxlen=6))
+# Evitar duplicados por reintentos de Meta (últimos 200 message IDs)
+mensajes_vistos: deque[str] = deque(maxlen=200)
 
 
 def construir_historial(telefono: str) -> str:
@@ -50,23 +52,30 @@ async def recibir_mensaje_whatsapp(request: Request):
         for entry in entries:
             for change in entry.get("changes", []):
                 value = change.get("value", {})
-                mensajes = value.get("messages", [])
+                if "messages" not in value:
+                    continue
 
-                for mensaje in mensajes:
-                    if mensaje.get("type") != "text":
-                        remitente = mensaje.get("from")
-                        if remitente:
-                            await enviar_mensaje_whatsapp(
-                                remitente,
-                                "Por ahora solo puedo leer mensajes de texto. "
-                                "Escríbeme tu duda sobre sitios, servicios o eventos en Parras.",
-                            )
+                for mensaje in value.get("messages", []):
+                    msg_id = mensaje.get("id")
+                    if msg_id and msg_id in mensajes_vistos:
                         continue
+                    if msg_id:
+                        mensajes_vistos.append(msg_id)
 
                     remitente = mensaje.get("from", "")
-                    texto_cliente = mensaje.get("text", {}).get("body", "").strip()
+                    if not remitente:
+                        continue
 
-                    if not remitente or not texto_cliente:
+                    if mensaje.get("type") != "text":
+                        await enviar_mensaje_whatsapp(
+                            remitente,
+                            "Por ahora solo puedo leer mensajes de texto. "
+                            "Escríbeme tu duda sobre sitios, servicios o eventos en Parras.",
+                        )
+                        continue
+
+                    texto_cliente = (mensaje.get("text") or {}).get("body", "").strip()
+                    if not texto_cliente:
                         continue
 
                     historial_previo = construir_historial(remitente)
@@ -75,10 +84,9 @@ async def recibir_mensaje_whatsapp(request: Request):
                         historial_texto=historial_previo,
                     )
 
+                    await enviar_mensaje_whatsapp(remitente, respuesta_bot)
                     registrar_turno(remitente, "Cliente", texto_cliente)
                     registrar_turno(remitente, "Asistente", respuesta_bot)
-
-                    await enviar_mensaje_whatsapp(remitente, respuesta_bot)
 
         return {"status": "EVENT_RECEIVED"}
     except Exception as exc:

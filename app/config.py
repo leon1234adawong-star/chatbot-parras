@@ -1,10 +1,15 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 class Settings:
+    data_file: Path = BASE_DIR / "data" / "lugares_parras.json"
+
     whatsapp_verify_token: str = os.getenv("WHATSAPP_VERIFY_TOKEN", "parras_romantico_2026")
     whatsapp_token: str = os.getenv("WHATSAPP_TOKEN", "")
     whatsapp_phone_number_id: str = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "")

@@ -1,12 +1,10 @@
 import json
 import time
-from pathlib import Path
+from typing import Any
 from google import genai
 from google.genai import types
 from google.genai.errors import ServerError
 from app.config import settings
-
-DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "lugares_parras.json"
 
 SYSTEM_PROMPT = """
 Eres un asistente turístico amable, claro y servicial especializado en experiencias románticas
@@ -18,7 +16,7 @@ Reglas obligatorias:
    indica honestamente que no cuentas con ese dato confirmado en tu catálogo y sugiere contactar
    directamente al establecimiento usando los datos de contacto disponibles.
 3. Ayuda a los clientes a resolver dudas sobre:
-   - Sitios disponibles (viñedos/enoturismo, hoteles boutique/hospedaje y restaurantes).
+   - Sitios disponibles (viñedos/enoturismo, hoteles boutique/hospedaje, restaurantes y actividades románticas para parejas).
    - Servicios habituales (menú, tiempos de comida, hospedaje, catas, recorridos, precios de referencia).
    - Servicios de evento (bodas, pedidas/anuncios de compromiso, aniversarios, cenas privadas).
 4. Formatea SIEMPRE para WhatsApp: usa *un asterisco* para negritas, _guion bajo_ para cursivas,
@@ -27,18 +25,18 @@ Reglas obligatorias:
 """.strip()
 
 
-def cargar_catalogo() -> list[dict]:
-    if not DATA_FILE.exists():
-        return []
-    with DATA_FILE.open("r", encoding="utf-8") as f:
+def cargar_catalogo() -> dict[str, Any]:
+    if not settings.data_file.exists():
+        return {"categorias": {}}
+    with settings.data_file.open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str:
     if not settings.gemini_api_key:
         return (
-            "El servicio de IA aún no tiene configurada su API key (`GEMINI_API_KEY`). "
-            "Agrega la clave en tu archivo `.env` para activar las respuestas automáticas."
+            "El servicio de IA aún no tiene configurada su API key (GEMINI_API_KEY). "
+            "Agrega la clave en tu archivo .env para activar las respuestas automáticas."
         )
 
     catalogo = cargar_catalogo()
@@ -52,7 +50,7 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
     contenido_usuario += f"PREGUNTA DEL CLIENTE:\n{mensaje_usuario}"
 
     client = genai.Client(api_key=settings.gemini_api_key)
-    modelos_a_probar = [settings.gemini_model, "gemini-3.5-flash-lite"]
+    modelos_a_probar = [settings.gemini_model, "gemini-2.5-flash"]
 
     for modelo in modelos_a_probar:
         for intento in range(2):
