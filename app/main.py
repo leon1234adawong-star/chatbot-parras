@@ -29,6 +29,10 @@ def registrar_turno(telefono: str, rol: str, texto: str) -> None:
 async def health_check():
     return {"status": "ok", "service": "chatbot-turismo-parras"}
 
+@app.get("/")
+async def root():
+    return {"status": "ok", "service": "chatbot-turismo-parras", "webhook": "/webhook"}
+
 
 @app.get("/webhook")
 async def verificar_webhook(request: Request):
