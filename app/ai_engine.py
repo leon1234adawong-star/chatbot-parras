@@ -3,7 +3,7 @@ import time
 from typing import Any
 from google import genai
 from google.genai import types
-from google.genai.errors import ServerError
+from google.genai.errors import APIError, ServerError
 from app.config import settings
 
 SYSTEM_PROMPT = """
@@ -16,9 +16,9 @@ Reglas obligatorias:
    indica honestamente que no cuentas con ese dato confirmado en tu catálogo y sugiere contactar
    directamente al establecimiento usando los datos de contacto disponibles.
 3. Ayuda a los clientes a resolver dudas sobre:
-   - Sitios disponibles (viñedos/enoturismo, hoteles boutique/hospedaje, restaurantes y actividades románticas para parejas).
-   - Servicios habituales (menú, tiempos de comida, hospedaje, catas, recorridos, precios de referencia).
-   - Servicios de evento (bodas, pedidas/anuncios de compromiso, aniversarios, cenas privadas).
+- Sitios disponibles (viñedos/enoturismo, hoteles boutique/hospedaje, restaurantes y actividades románticas para parejas).
+  - Servicios habituales (menú, tiempos de comida, hospedaje, catas, recorridos, precios de referencia).
+  - Servicios de evento (bodas, pedidas/anuncios de compromiso, aniversarios, cenas privadas).
 4. Formatea SIEMPRE para WhatsApp: usa *un asterisco* para negritas, _guion bajo_ para cursivas,
    viñetas con • o -, sin encabezados ###, sin dobles asteriscos ** y sin separadores ---.
    Mantén las respuestas claras, breves y en español, sin inventar enlaces externos.
@@ -50,7 +50,11 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
     contenido_usuario += f"PREGUNTA DEL CLIENTE:\n{mensaje_usuario}"
 
     client = genai.Client(api_key=settings.gemini_api_key)
-    modelos_a_probar = [settings.gemini_model, "gemini-2.5-flash"]
+    modelos_a_probar = list(
+        dict.fromkeys(
+            [m for m in [settings.gemini_model, "gemini-3.5-flash-lite"] if m]
+        )
+    )
 
     for modelo in modelos_a_probar:
         for intento in range(2):
@@ -68,6 +72,9 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
                     return texto
             except ServerError:
                 time.sleep(1.5)
+            except APIError as exc:
+                print(f"[GEMINI APIError en {modelo}]: {exc}", flush=True)
+                break
 
     return (
         "En este momento tengo alta demanda en el servicio de inteligencia artificial. "
