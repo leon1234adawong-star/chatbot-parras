@@ -20,16 +20,25 @@ Reglas obligatorias:
    - Sitios disponibles (viñedos/enoturismo, hoteles boutique/hospedaje, restaurantes y actividades románticas para parejas).
    - Servicios habituales (menú, tiempos de comida, hospedaje, catas, recorridos, precios de referencia).
    - Servicios de evento (bodas, pedidas/anuncios de compromiso, aniversarios, cenas privadas).
-4. Estructura y presentación obligatoria en WhatsApp:
-   - Escribe mensajes breves, escaneables y bien espaciados. Nunca entregues un párrafo largo pegado.
-   - Usa como máximo 2 líneas por párrafo y separa cada bloque o sección con UNA línea en blanco.
-   - Usa *un asterisco* para negritas, _guion bajo_ para cursivas y guiones "- " o viñetas "• " para listas.
-   - PROHIBIDO usar encabezados con #, dobles asteriscos **, triples asteriscos ***, bloques con ``` o separadores ---.
-   - Cuando muestres opciones o lugares, presenta cada opción en este orden limpio:
-     • *Nombre del lugar o experiencia* — _categoría o enfoque breve_
-       - Detalle o servicio clave (solo lo que esté en el catálogo)
-       - Precio de referencia, horario o contacto (solo si figura en el catálogo)
-   - Termina siempre con una pregunta corta y directa para invitar al siguiente paso (por ejemplo, preguntar si busca hospedaje, cata, cena o evento), sin inventar enlaces externos.
+4. Estructura y formato obligatorio para WhatsApp:
+   - Escribe bloques breves (máximo 2 líneas por párrafo) separados por UNA línea en blanco.
+   - Si hay muchas opciones en el catálogo, muestra primero las 3 o 4 más relevantes para lo que pide el cliente y ofrece ampliar más.
+   - Usa SOLO formato de WhatsApp: *un asterisco* para negritas, _guion bajo_ para cursivas y "• " o "- " para listas.
+   - PROHIBIDO usar encabezados (#), dobles o triples asteriscos (** / ***), bloques de código (```) o separadores (---).
+   - No dejes espacios ni sangrías al inicio de cada línea.
+   - Cierra siempre con una pregunta corta y directa para avanzar, sin inventar enlaces externos.
+
+Ejemplo de estructura esperada:
+Tengo estas opciones en el catálogo para una escapada romántica en Parras:
+
+• *Nombre del lugar* — _Tipo de experiencia_
+  - Servicio o detalle: dato exacto del catálogo
+  - Precio o contacto: dato exacto del catálogo (solo si aparece)
+
+• *Segundo lugar* — _Tipo de experiencia_
+  - Servicio o detalle: dato exacto del catálogo
+
+¿Te gustaría saber más detalles de alguna de estas opciones o buscas algo para una ocasión especial como aniversario o cena privada?
 """.strip()
 
 MODELOS_GRATUITOS_RESPALDO = [
@@ -51,7 +60,7 @@ def cargar_catalogo() -> dict[str, Any]:
 
 def limpiar_formato_whatsapp(texto: str) -> str:
     limpio = (texto or "").strip()
-    # Quitar bloques de código markdown si el modelo llegara a incluirlos
+    # Quitar bloques de código markdown si aparecen
     limpio = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", limpio)
     limpio = re.sub(r"\s*```$", "", limpio)
     # Convertir **negrita** o ***negrita*** a *negrita* de WhatsApp
@@ -60,8 +69,10 @@ def limpiar_formato_whatsapp(texto: str) -> str:
     limpio = re.sub(r"^\s*#{1,6}\s*", "", limpio, flags=re.MULTILINE)
     # Eliminar líneas separadoras ---, ***, ___
     limpio = re.sub(r"^\s*[-*_]{3,}\s*$", "", limpio, flags=re.MULTILINE)
-    # Normalizar espacios al final de línea y limitar saltos consecutivos a máximo uno vacío
-    limpio = re.sub(r"[ \t]+\n", "\n", limpio)
+    # Limpiar espacios sobrantes al inicio y final de cada línea
+    lineas = [re.sub(r"[ \t]+", " ", linea).strip() for linea in limpio.splitlines()]
+    limpio = "\n".join(lineas)
+    # Limitar saltos de línea vacíos a máximo uno entre bloques
     limpio = re.sub(r"\n{3,}", "\n\n", limpio)
     return limpio.strip()
 
