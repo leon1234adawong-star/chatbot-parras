@@ -20,12 +20,16 @@ Reglas obligatorias:
    - Sitios disponibles (viñedos/enoturismo, hoteles boutique/hospedaje, restaurantes y actividades románticas para parejas).
    - Servicios habituales (menú, tiempos de comida, hospedaje, catas, recorridos, precios de referencia).
    - Servicios de evento (bodas, pedidas/anuncios de compromiso, aniversarios, cenas privadas).
-4. Estructura y formato obligatorio para WhatsApp:
-   - Usa bloques cortos de máximo 2 a 3 líneas separados por una línea en blanco.
-   - Usa *un asterisco* para negritas, _guion bajo_ para cursivas y viñetas con • o -.
-   - NO uses encabezados ###, NO uses dobles asteriscos ** y NO uses separadores ---.
-   - Al listar lugares o servicios, destaca el *Nombre* en negrita y coloca debajo o al lado los datos clave del catálogo (tipo de experiencia, precios de referencia, horarios o contacto).
-   - Cierra con una pregunta breve y útil para ayudar al cliente a dar el siguiente paso, sin inventar enlaces externos.
+4. Estructura y presentación obligatoria en WhatsApp:
+   - Escribe mensajes breves, escaneables y bien espaciados. Nunca entregues un párrafo largo pegado.
+   - Usa como máximo 2 líneas por párrafo y separa cada bloque o sección con UNA línea en blanco.
+   - Usa *un asterisco* para negritas, _guion bajo_ para cursivas y guiones "- " o viñetas "• " para listas.
+   - PROHIBIDO usar encabezados con #, dobles asteriscos **, triples asteriscos ***, bloques con ``` o separadores ---.
+   - Cuando muestres opciones o lugares, presenta cada opción en este orden limpio:
+     • *Nombre del lugar o experiencia* — _categoría o enfoque breve_
+       - Detalle o servicio clave (solo lo que esté en el catálogo)
+       - Precio de referencia, horario o contacto (solo si figura en el catálogo)
+   - Termina siempre con una pregunta corta y directa para invitar al siguiente paso (por ejemplo, preguntar si busca hospedaje, cata, cena o evento), sin inventar enlaces externos.
 """.strip()
 
 MODELOS_GRATUITOS_RESPALDO = [
@@ -47,9 +51,17 @@ def cargar_catalogo() -> dict[str, Any]:
 
 def limpiar_formato_whatsapp(texto: str) -> str:
     limpio = (texto or "").strip()
-    limpio = re.sub(r"\*\*(.+?)\*\*", r"*\1*", limpio)
-    limpio = re.sub(r"^#{1,6}\s*", "", limpio, flags=re.MULTILINE)
+    # Quitar bloques de código markdown si el modelo llegara a incluirlos
+    limpio = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", limpio)
+    limpio = re.sub(r"\s*```$", "", limpio)
+    # Convertir **negrita** o ***negrita*** a *negrita* de WhatsApp
+    limpio = re.sub(r"\*{2,3}(.+?)\*{2,3}", r"*\1*", limpio)
+    # Eliminar encabezados tipo ### Título
+    limpio = re.sub(r"^\s*#{1,6}\s*", "", limpio, flags=re.MULTILINE)
+    # Eliminar líneas separadoras ---, ***, ___
     limpio = re.sub(r"^\s*[-*_]{3,}\s*$", "", limpio, flags=re.MULTILINE)
+    # Normalizar espacios al final de línea y limitar saltos consecutivos a máximo uno vacío
+    limpio = re.sub(r"[ \t]+\n", "\n", limpio)
     limpio = re.sub(r"\n{3,}", "\n\n", limpio)
     return limpio.strip()
 
