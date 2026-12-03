@@ -55,7 +55,8 @@ def limpiar_formato_whatsapp(texto: str) -> str:
 
 
 def obtener_lista_modelos() -> list[str]:
-    candidatos = [settings.gemini_model, *MODELOS_GRATUITOS_RESPALDO]
+    fallback = getattr(settings, "gemini_fallback_models", MODELOS_GRATUITOS_RESPALDO)
+    candidatos = [settings.gemini_model, *fallback]
     return list(dict.fromkeys(m.strip() for m in candidatos if m and m.strip()))
 
 
@@ -80,9 +81,8 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
     modelos_a_probar = obtener_lista_modelos()
 
     for modelo in modelos_a_probar:
-        for intento in range(2):
+        for _intento in range(2):
             try:
-                # Algunos modelos abiertos (gemma) funcionan mejor integrando las instrucciones en el prompt
                 if modelo.startswith("gemma-"):
                     prompt_final = f"{SYSTEM_PROMPT}\n\n{contenido_usuario}"
                     config = types.GenerateContentConfig(temperature=0.3)
@@ -104,4 +104,14 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
                     return texto
             except ServerError:
                 time.sleep(1.5)
-            except APIError as
+            except APIError as exc:
+                print(
+                    f"[GEMINI APIError en {modelo}] Saltando al siguiente sustituto: {exc}",
+                    flush=True,
+                )
+                break
+
+    return (
+        "En este momento todos los modelos disponibles alcanzaron su límite temporal de consultas. "
+        "Por favor intenta enviar tu pregunta de nuevo más tarde."
+    )
