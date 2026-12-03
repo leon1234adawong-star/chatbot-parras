@@ -42,37 +42,55 @@ Tengo estas opciones en el catálogo para una escapada romántica en Parras:
 """.strip()
 
 MODELOS_GRATUITOS_RESPALDO = [
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
     "gemma-4-31b-it",
     "gemma-4-26b-a4b-it",
 ]
 
+_CLIENTE_GEMINI: genai.Client | None = None
+_CLIENTE_API_KEY: str = ""
+_CACHE_CATALOGO_MTIME: float | None = None
+_CACHE_CATALOGO_TEXTO: str = ""
 
-def cargar_catalogo() -> dict[str, Any]:
+
+def _obtener_cliente() -> genai.Client:
+    global _CLIENTE_GEMINI, _CLIENTE_API_KEY
+    api_key = settings.gemini_api_key
+    if _CLIENTE_GEMINI is None or _CLIENTE_API_KEY != api_key:
+        _CLIENTE_GEMINI = genai.Client(api_key=api_key)
+        _CLIENTE_API_KEY = api_key
+    return _CLIENTE_GEMINI
+
+
+def obtener_catalogo_compacto() -> str:
+    global _CACHE_CATALOGO_MTIME, _CACHE_CATALOGO_TEXTO
     if not settings.data_file.exists():
-        return {"categorias": {}}
+        return '{"categorias":{}}'
+
+    mtime = settings.data_file.stat().st_mtime
+    if _CACHE_CATALOGO_MTIME == mtime and _CACHE_CATALOGO_TEXTO:
+        return _CACHE_CATALOGO_TEXTO
+
     with settings.data_file.open("r", encoding="utf-8") as f:
-        return json.load(f)
+        catalogo: dict[str, Any] = json.load(f)
+
+    _CACHE_CATALOGO_TEXTO = json.dumps(catalogo, ensure_ascii=False, separators=(",", ":"))
+    _CACHE_CATALOGO_MTIME = mtime
+    return _CACHE_CATALOGO_TEXTO
 
 
 def limpiar_formato_whatsapp(texto: str) -> str:
     limpio = (texto or "").strip()
-    # Quitar bloques de código markdown si aparecen
     limpio = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", limpio)
     limpio = re.sub(r"\s*```$", "", limpio)
-    # Convertir **negrita** o ***negrita*** a *negrita* de WhatsApp
     limpio = re.sub(r"\*{2,3}(.+?)\*{2,3}", r"*\1*", limpio)
-    # Eliminar encabezados tipo ### Título
     limpio = re.sub(r"^\s*#{1,6}\s*", "", limpio, flags=re.MULTILINE)
-    # Eliminar líneas separadoras ---, ***, ___
     limpio = re.sub(r"^\s*[-*_]{3,}\s*$", "", limpio, flags=re.MULTILINE)
-    # Limpiar espacios sobrantes al inicio y final de cada línea
     lineas = [re.sub(r"[ \t]+", " ", linea).strip() for linea in limpio.splitlines()]
     limpio = "\n".join(lineas)
-    # Limitar saltos de línea vacíos a máximo uno entre bloques
     limpio = re.sub(r"\n{3,}", "\n\n", limpio)
     return limpio.strip()
 
@@ -90,8 +108,7 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
             "Agrega la clave en tu archivo .env para activar las respuestas automáticas."
         )
 
-    catalogo = cargar_catalogo()
-    catalogo_texto = json.dumps(catalogo, ensure_ascii=False, separators=(",", ":"))
+    catalogo_texto = obtener_catalogo_compacto()
 
     contenido_usuario = (
         f"CATÁLOGO DE PARRAS DE LA FUENTE (FUENTE ÚNICA DE VERDAD):\n{catalogo_texto}\n\n"
@@ -100,11 +117,12 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
         contenido_usuario += f"CONTEXTO RECIENTE DE LA CONVERSACIÓN:\n{historial_texto}\n\n"
     contenido_usuario += f"PREGUNTA DEL CLIENTE:\n{mensaje_usuario}"
 
-    client = genai.Client(api_key=settings.gemini_api_key)
+    client = _obtener_cliente()
     modelos_a_probar = obtener_lista_modelos()
 
     for modelo in modelos_a_probar:
-        for _intento in range(2):
+        max_intentos = 1 if modelo.startswith("gemini-3") else 2
+        for _intento in range(max_intentos):
             try:
                 if modelo.startswith("gemma-"):
                     prompt_final = f"{SYSTEM_PROMPT}\n\n{contenido_usuario}"
@@ -126,7 +144,7 @@ def generar_respuesta_ia(mensaje_usuario: str, historial_texto: str = "") -> str
                     print(f"[GEMINI OK] Respuesta generada con {modelo}", flush=True)
                     return texto
             except ServerError:
-                time.sleep(1.5)
+                time.sleep(0.8)
             except APIError as exc:
                 print(
                     f"[GEMINI APIError en {modelo}] Saltando al siguiente sustituto: {exc}",
